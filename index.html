@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Backlog</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎮 Game Backlog</h1>
+    <div id="user-bar" hidden>
+      <span id="user-email"></span>
+      <button id="logout-btn" class="ghost">Log out</button>
+    </div>
+  </header>
+
+  <!-- Signed out -->
+  <section id="auth-view" hidden>
+    <p>Sign in with a magic link sent to your email.</p>
+    <form id="login-form">
+      <input type="email" id="login-email" placeholder="you@example.com" required>
+      <button type="submit">Send link</button>
+    </form>
+    <p id="login-msg" class="muted"></p>
+  </section>
+
+  <!-- Signed in -->
+  <main id="app-view" hidden>
+    <section id="stats"></section>
+
+    <form id="game-form" class="card">
+      <input type="hidden" id="game-id">
+      <input id="f-title" placeholder="Game title" required maxlength="200">
+      <select id="f-platform">
+        <option>Switch 2</option>
+        <option>PS5</option>
+        <option>PC</option>
+        <option>Switch</option>
+        <option>Other</option>
+      </select>
+      <select id="f-status">
+        <option value="backlog">Backlog</option>
+        <option value="playing">Playing</option>
+        <option value="finished">Finished</option>
+        <option value="dropped">Dropped</option>
+      </select>
+      <input id="f-hours" type="number" min="0" step="0.5" placeholder="Hours">
+      <input id="f-rating" type="number" min="1" max="10" placeholder="Rating 1–10">
+      <textarea id="f-notes" placeholder="Notes" maxlength="2000" rows="2"></textarea>
+      <div class="form-actions">
+        <button type="submit" id="save-btn">Add game</button>
+        <button type="button" id="cancel-btn" class="ghost" hidden>Cancel</button>
+      </div>
+    </form>
+
+    <div id="filters">
+      <select id="filter-status">
+        <option value="">All statuses</option>
+        <option value="backlog">Backlog</option>
+        <option value="playing">Playing</option>
+        <option value="finished">Finished</option>
+        <option value="dropped">Dropped</option>
+      </select>
+      <select id="filter-platform">
+        <option value="">All platforms</option>
+        <option>Switch 2</option>
+        <option>PS5</option>
+        <option>PC</option>
+        <option>Switch</option>
+        <option>Other</option>
+      </select>
+      <select id="sort">
+        <option value="updated_at:desc">Recently updated</option>
+        <option value="title:asc">Title A–Z</option>
+        <option value="hours:desc">Most hours</option>
+        <option value="rating:desc">Highest rated</option>
+      </select>
+    </div>
+
+    <ul id="game-list"></ul>
+    <p id="empty-msg" class="muted" hidden>No games here yet.</p>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
