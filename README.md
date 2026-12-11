@@ -2,6 +2,8 @@
 
 A static game tracker built with Supabase and hosted on GitHub Pages.
 
+New to this? Read [GUIDE.md](GUIDE.md) for the full walkthrough and an explanation of the code.
+
 ## Setup
 
 1. **Create a Supabase project** at supabase.com (the free tier is enough).
